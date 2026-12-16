@@ -31,7 +31,7 @@ function toast(msg){let t=document.createElement('div');t.className='toast';t.te
 function money(n){return '₹'+Number(n).toLocaleString('en-IN')}
 function setRole(r){role=r;page=r==='member'?'Member home':'Dashboard';render()}
 function go(p){if(navs[role].includes(p)){page=p;render()}}
-function nav(){ $('nav').innerHTML=navs[role].map(p=>'<button class="'+(p===page?'active':'')+'" onclick="go('+JSON.stringify(p)+')">'+p+'</button>').join('');$('sideTitle').textContent=role==='owner'?'Owner workspace':role==='staff'?'Front desk workspace':'Member workspace';['owner','staff','member'].forEach(r=>$('role-'+r).classList.toggle('active',role===r))}
+function nav(){ $('nav').innerHTML=navs[role].map(p=>'<button type="button" data-page="'+p+'" class="'+(p===page?'active':'')+'">'+p+'</button>').join('');$('sideTitle').textContent=role==='owner'?'Owner workspace':role==='staff'?'Front desk workspace':'Member workspace';['owner','staff','member'].forEach(r=>$('role-'+r).classList.toggle('active',role===r));$('nav').querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)))}
 function shell(title,desc,body){return '<div class="heading"><div><h2>'+title+'</h2><div class="sub">'+desc+'</div></div><span class="pill">DEMO DATA</span></div>'+body}
 function metric(label,value,desc){return '<div class="card"><div class="metric-label">'+label+'</div><div class="metric">'+value+'</div><div class="sub">'+desc+'</div></div>'}
 function table(headers,rows){return '<div class="card table"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
